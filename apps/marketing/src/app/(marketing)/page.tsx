@@ -123,23 +123,35 @@ export default function MarketingHomePage() {
         <div className="bg-architectural-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_60%_at_50%_15%,#000_40%,transparent_100%)]" />
 
         <div className="relative mx-auto max-w-6xl px-6 text-center">
-          <div className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs">
+          <div
+            className="animate-fade-up inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-2xs"
+            style={{ '--stagger': '0ms' } as React.CSSProperties}
+          >
             <span className="h-2 w-2 rounded-full bg-[#E22D35]" />
             Built for Gaborone Private &amp; International Schools
           </div>
 
-          <h1 className="animate-fade-up mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] text-[#1E293B] sm:text-6xl sm:leading-[1.06]">
+          <h1
+            className="animate-fade-up mx-auto mt-6 max-w-4xl text-4xl font-extrabold tracking-[-0.035em] text-[#1E293B] sm:text-6xl sm:leading-[1.06]"
+            style={{ '--stagger': '50ms' } as React.CSSProperties}
+          >
             Registers and parent updates{' '}
             <span className="text-[#E22D35]">built around your school</span>
           </h1>
 
-          <p className="animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg">
+          <p
+            className="animate-fade-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg"
+            style={{ '--stagger': '100ms' } as React.CSSProperties}
+          >
             <strong>Attenro+</strong> unifies 6-digit classroom check-ins, Form 1–4 rosters,
             instant parent absence alerts, gradebook tracking, and school notices—billed locally in{' '}
             <strong>Botswana Pula (BWP)</strong> with same-day support in Gaborone.
           </p>
 
-          <div className="animate-fade-up mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+          <div
+            className="animate-fade-up mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            style={{ '--stagger': '150ms' } as React.CSSProperties}
+          >
             <Button size="lg" asChild>
               <Link href="/demo">
                 Try Interactive Demo
@@ -152,7 +164,10 @@ export default function MarketingHomePage() {
           </div>
 
           {/* Dark Slate Navy Product Preview Shell */}
-          <div className="mx-auto mt-14 max-w-5xl rounded-2xl border border-slate-800 bg-[#1E293B] p-2 shadow-[0_28px_70px_-20px_rgba(15,23,42,0.45)]">
+          <div
+            className="animate-fade-up mx-auto mt-14 max-w-5xl rounded-2xl border border-slate-800 bg-[#1E293B] p-2 shadow-[0_28px_70px_-20px_rgba(15,23,42,0.45)]"
+            style={{ '--stagger': '200ms' } as React.CSSProperties}
+          >
             <div className="flex items-center justify-between rounded-t-xl border-b border-slate-700/80 bg-[#0F172A] px-4 py-2.5">
               <div className="flex items-center gap-2">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#E22D35]" />
@@ -278,10 +293,10 @@ export default function MarketingHomePage() {
             {FEATURES.map((feature) => (
               <Card
                 key={feature.title}
-                className="group flex h-full flex-col border-slate-200/90 bg-[#F8FAFC]/60 transition-all hover:border-slate-300 hover:bg-white hover:shadow-md"
+                className="card-lift group flex h-full flex-col border-slate-200/90 bg-[#F8FAFC]/60 hover:border-slate-300 hover:bg-white hover:shadow-md"
               >
                 <CardContent className="flex flex-1 flex-col p-6">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDECEC] text-[#E22D35] transition-transform group-hover:scale-105">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FDECEC] text-[#E22D35] transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:scale-105 motion-reduce:group-hover:scale-100">
                     <feature.icon className="h-5 w-5" />
                   </div>
                   <h3 className="mt-4 text-base font-bold text-[#1E293B]">{feature.title}</h3>
