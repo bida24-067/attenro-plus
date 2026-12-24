@@ -15,7 +15,7 @@ const SIZE_MAP = {
 
 /**
  * Attenro+ primary vector SVG wordmark:
- * lowercase "attenro" with red "+" at top right and red "." below it.
+ * lowercase "attenro" with red "+" at top right.
  */
 export function AttenroLogo({
   variant = 'color',
@@ -56,8 +56,6 @@ export function AttenroLogo({
       {/* Superscript + */}
       <rect x="139" y="6" width="14" height="3.6" rx="1.8" fill={markFill} />
       <rect x="144.2" y="0.8" width="3.6" height="14" rx="1.8" fill={markFill} />
-      {/* Baseline dot */}
-      <circle cx="146" cy="30.5" r="4" fill={markFill} />
 
       {showTagline && (
         <text
@@ -99,7 +97,6 @@ export function AttenroMark({ className }: { className?: string }) {
         </text>
         <rect x="23" y="6.5" width="2.8" height="9" rx="1.4" fill="#FFFFFF" />
         <rect x="19.9" y="9.6" width="9" height="2.8" rx="1.4" fill="#FFFFFF" />
-        <circle cx="24" cy="24.5" r="2.9" fill="#FFFFFF" />
       </svg>
     </span>
   );

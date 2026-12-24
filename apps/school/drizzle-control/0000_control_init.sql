@@ -81,5 +81,8 @@ CREATE TABLE IF NOT EXISTS two_factor (
   id TEXT PRIMARY KEY NOT NULL,
   secret TEXT NOT NULL,
   backup_codes TEXT NOT NULL,
+  verified INTEGER DEFAULT 0,
+  failed_verification_count INTEGER DEFAULT 0,
+  locked_until INTEGER,
   user_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE
 );

@@ -130,8 +130,20 @@ function main() {
   // 4. Set per-school Better Auth secret
   runWrangler(['secret', 'put', secretName], { dryRun, input: `${secretValue}\n` });
 
-  // 5. Run school D1 migrations
+  // 5. Run Better Auth Drizzle migrations first, then school D1 migrations
   const targetFlag = remote ? '--remote' : '--local';
+  const drizzleFiles = fs
+    .readdirSync(path.join(SCHOOL_DIR, 'drizzle'))
+    .filter((f) => f.endsWith('.sql'))
+    .sort();
+
+  for (const file of drizzleFiles) {
+    runWrangler(
+      ['d1', 'execute', d1Name, targetFlag, '--file', path.join('drizzle', file)],
+      { dryRun }
+    );
+  }
+
   const migrationFiles = fs
     .readdirSync(path.join(SCHOOL_DIR, 'db', 'migrations'))
     .filter((f) => f.endsWith('.sql'))

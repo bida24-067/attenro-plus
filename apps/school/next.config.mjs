@@ -17,7 +17,7 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
-  allowedDevOrigins: ['localhost', '127.0.0.1', '192.168.5.114', '192.168.5.106'],
+  allowedDevOrigins: ['localhost', '127.0.0.1', '*.localhost'],
 };
 
 export default nextConfig;
