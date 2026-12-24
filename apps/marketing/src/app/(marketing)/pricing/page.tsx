@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Check, Minus, ArrowRight } from 'lucide-react';
+import { Check, ArrowRight } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -36,11 +36,11 @@ const TIERS = [
     highlight: true,
     items: [
       'Everything in Starter',
-      'Timetable-linked & ad-hoc club/exam sessions',
-      'Configurable Cambridge IGCSE / IB / Foundation templates',
-      'Instant absence alerts & parent OTP magic login',
-      '15,000 Amazon SES emails / month',
-      'Custom school crest, colors & Africa/Gaborone rules',
+      'Timetable-linked & ad-hoc sessions',
+      'Delayed absence alerts (15-min grace window)',
+      'Parent Email OTP & excuse notes with attachments',
+      'Gradebook, resource bank & head teacher oversight',
+      'Custom school logo, palette & Africa/Gaborone time',
     ],
   },
   {
@@ -48,35 +48,33 @@ const TIERS = [
     monthly: 14500,
     annualPerMonth: 12200,
     cap: '750+ learners · Multi-campus',
-    badge: 'Enterprise SLA',
+    badge: 'Multi-Campus',
     cta: 'Talk to Sales',
     highlight: false,
     items: [
       'Everything in School Ops+',
-      'School switcher across multiple campuses',
-      'Two-way SIS CSV/API sync & audit logs',
-      'Dedicated on-campus staff training in Gaborone',
-      'Custom email volume & SLA uptime guarantee',
+      'Separate subdomains & D1 databases per campus',
+      'CSV roster import & onboarding assistance',
+      'On-site staff training in Gaborone',
+      'Same-day local-timezone support',
     ],
   },
 ];
 
-const COMPARISON_ROWS = [
-  { feature: 'Estimated annual cost (500 students)', attenro: 'P80,400 / yr', managebac: '~P160,000–P240,000*', toddle: '~P180,000–P260,000*' },
-  { feature: 'Local BWP invoicing (no FX risk)', attenro: true, managebac: false, toddle: false },
-  { feature: '6-digit smartboard attendance check-in', attenro: true, managebac: false, toddle: false },
-  { feature: 'Multi-framework templates (IGCSE / IB)', attenro: true, managebac: true, toddle: true },
-  { feature: 'Per-school isolated SQLite DB at edge', attenro: true, managebac: false, toddle: false },
-  { feature: 'Automated SES absence email alerts', attenro: true, managebac: 'Add-on', toddle: 'Add-on' },
-  { feature: 'Passwordless Parent Email OTP', attenro: true, managebac: false, toddle: true },
-  { feature: 'Gaborone on-site onboarding support', attenro: true, managebac: false, toddle: false },
+const DIFFERENTIATORS = [
+  {
+    title: 'Local BWP Invoicing',
+    body: 'Global platforms quote annually in USD or GBP. Attenro+ bills in Botswana Pula so school budgets stay predictable.',
+  },
+  {
+    title: 'On-Site Gaborone Help',
+    body: 'Instead of waiting on offshore ticket queues, someone in Gaborone trains your teachers and helps when you are stuck.',
+  },
+  {
+    title: 'One-Year-Group Pilot',
+    body: 'Start with a single year group and absence follow-up—no need to replace your whole curriculum system on day one.',
+  },
 ];
-
-function CellValue({ value }: { value: boolean | string }) {
-  if (value === true) return <Check className="mx-auto h-4 w-4 text-emerald-600" />;
-  if (value === false) return <Minus className="mx-auto h-4 w-4 text-slate-300" />;
-  return <span className="text-xs font-medium text-slate-600">{value}</span>;
-}
 
 export default function PricingPage() {
   return (
@@ -151,7 +149,18 @@ export default function PricingPage() {
           ))}
         </div>
 
-        <div className="mt-16 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs">
+        <div className="mt-16 grid gap-6 md:grid-cols-3">
+          {DIFFERENTIATORS.map((d) => (
+            <Card key={d.title} className="border-slate-200 bg-white">
+              <CardContent className="p-6">
+                <h2 className="text-base font-bold text-[#1E293B]">{d.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{d.body}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+
+        <div className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 text-center shadow-xs">
           <h2 className="text-xl font-bold text-[#1E293B]">
             Ready to pilot with one year group?
           </h2>

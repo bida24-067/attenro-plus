@@ -26,33 +26,52 @@ const FEATURES = [
   },
   {
     icon: MailCheck,
-    title: 'Instant Amazon SES Parent Alerts',
+    title: 'Delayed Absence Parent Alerts',
     description:
-      'Unexplained absences and late arrivals after the morning gate cutoff automatically dispatch clean, branded email notifications via AWS SES.',
+      'Unexplained absences trigger branded email alerts after a 15-minute grace window—so brief late arrivals never cause false-alarm emails to parents.',
   },
   {
     icon: Layers,
-    title: 'Multi-Framework Curriculum Engine',
+    title: 'Zero-Bloat, One-Year-Group Pilot',
     description:
-      'Configure Cambridge IGCSE or Foundation templates per Form level—built for fast daily adoption by teachers and parents.',
+      'Start with a single year group and morning absence follow-up—no forced full-school LMS migration or heavy curriculum setup.',
   },
   {
     icon: ShieldCheck,
-    title: 'Isolated Per-School D1 Databases',
+    title: 'Isolated Per-School D1 & R2',
     description:
-      'Every school gets its own subdomain (<school>.attenro.com) and dedicated Cloudflare D1 SQLite database for strict tenant data separation.',
+      'Every school gets its own subdomain (<school>.attenro.com), dedicated Cloudflare D1 database, and isolated R2 file storage, built with Botswana Data Protection Act 2024 in mind.',
   },
   {
     icon: Bell,
     title: 'Form-Filtered Notice Board',
     description:
-      'Pin urgent announcements to Form 1–4, parents, clubs, or whole-school feeds without cluttering WhatsApp groups or parent inboxes.',
+      'Pin urgent announcements to Form 1–4, parents, or whole-school feeds without cluttering WhatsApp groups or parent inboxes.',
   },
   {
     icon: Globe2,
-    title: 'Built for Africa/Gaborone Time',
+    title: 'Gaborone Support & BWP Billing',
     description:
-      'Native CAT scheduling, BWP billing, and local support—no USD invoice surprises or sluggish overseas server round-trips.',
+      'On-site training, same-day help in Africa/Gaborone time, and transparent Botswana Pula invoicing—instead of offshore ticket queues and USD quotes.',
+  },
+];
+
+const VALUE_PILLARS = [
+  {
+    title: 'Published Pula Pricing',
+    detail: 'Clear BWP tiers invoiced locally—no custom USD quotes or exchange-rate surprises.',
+  },
+  {
+    title: 'Someone in Gaborone',
+    detail: 'On-site staff training and same-day help in Botswana time instead of overseas ticket queues.',
+  },
+  {
+    title: 'Start Small, Prove Value',
+    detail: 'Pilot with one year group and absence follow-up without replacing your whole curriculum system.',
+  },
+  {
+    title: 'Built for Primary & High School',
+    detail: 'Works across PSLE primary and Cambridge high school campuses without forcing Primary teachers into an IB LMS.',
   },
 ];
 
@@ -60,7 +79,7 @@ const PRICING_PREVIEW = [
   {
     name: 'Starter',
     audience: 'Small academies up to 200 learners',
-    priceBwp: 3500,
+    priceBwp: 2950,
     highlight: false,
     features: [
       '6-digit code & manual attendance',
@@ -72,26 +91,26 @@ const PRICING_PREVIEW = [
   {
     name: 'School Ops+',
     audience: 'Private schools up to 750 learners',
-    priceBwp: 7900,
+    priceBwp: 6700,
     highlight: true,
     features: [
       'Everything in Starter',
       'Timetable-linked & ad-hoc sessions',
-      'Multi-framework unit templates (IGCSE / IB)',
-      'Parent OTP login & instant absence alerts',
+      'Delayed absence alerts & excuse notes',
+      'Parent OTP login & gradebook',
       'Up to 15,000 SES emails / mo',
     ],
   },
   {
     name: 'Campus Group',
     audience: 'Multi-campus & 750+ learners',
-    priceBwp: 14500,
+    priceBwp: 12200,
     highlight: false,
     features: [
       'Everything in School Ops+',
-      'School switcher & multi-tenant admin',
-      'Priority onboarding in Gaborone',
-      'Custom branding & SLA support',
+      'Separate subdomains & D1 per campus',
+      'On-site onboarding in Gaborone',
+      'Custom school branding & logo',
     ],
   },
 ];
@@ -273,6 +292,33 @@ export default function MarketingHomePage() {
               </Card>
             ))}
           </div>
+
+          {/* Why Local Private Schools Choose Attenro+ */}
+          <div className="mt-16 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8">
+            <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#E22D35]">
+                  Built for Botswana Private Schools
+                </p>
+                <h3 className="mt-1 text-2xl font-extrabold text-[#1E293B]">
+                  Focused daily operations without global LMS bloat
+                </h3>
+              </div>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {VALUE_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.title}
+                  className="rounded-xl border border-slate-200 bg-white p-4"
+                >
+                  <h4 className="text-sm font-bold text-[#1E293B]">{pillar.title}</h4>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {pillar.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -374,7 +420,7 @@ export default function MarketingHomePage() {
                 asChild
                 className="border-slate-600 bg-transparent text-white hover:bg-white/10 hover:text-white"
               >
-                <Link href="/login">Sign In to Existing School</Link>
+                <Link href="/dashboard">Try Sample Dashboard</Link>
               </Button>
             </div>
           </div>
