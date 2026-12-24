@@ -46,8 +46,11 @@ export async function POST(
 ) {
   try {
     const auth = await getSession();
-    if (!auth || (auth.role !== 'teacher' && auth.role !== 'admin')) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+    if (!auth || auth.role !== 'teacher') {
+      return NextResponse.json(
+        { error: 'Forbidden: only teachers can close attendance sessions.' },
+        { status: 403 }
+      );
     }
 
     const { id: sessionId } = await params;

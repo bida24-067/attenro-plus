@@ -234,7 +234,7 @@ export function SchoolDemoPortal() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-6 lg:col-span-8">
-            {(role === 'teacher' || role === 'admin') && (
+            {role === 'teacher' && (
               <section className="rounded-lg border border-[#E2E8F0] bg-white shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-t-lg border-b border-[#E2E8F0] bg-[#14532D] px-5 py-3.5 text-white">
                   <div>
@@ -423,14 +423,35 @@ export function SchoolDemoPortal() {
 
             {role === 'admin' && (
               <section className="rounded-lg border border-[#E2E8F0] bg-white p-5 shadow-2xs">
-                <div className="mb-2 flex items-center gap-2">
-                  <FileText className="h-4 w-4 text-[#14532D]" />
-                  <h2 className="text-sm font-bold text-[#0F172A]">Admin Operations</h2>
+                <div className="mb-3 flex items-center justify-between border-b border-[#E2E8F0] pb-3">
+                  <div className="flex items-center gap-2">
+                    <FileText className="h-4 w-4 text-[#14532D]" />
+                    <h2 className="text-sm font-bold text-[#0F172A]">
+                      Admin Overview — Form Attendance &amp; Excuse Queue
+                    </h2>
+                  </div>
+                  <span className="rounded bg-[#FBFBFB] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+                    Teachers run live registers
+                  </span>
                 </div>
-                <p className="text-xs leading-relaxed text-[#475569]">
-                  In the live school portal, school admins manage staff &amp; learners, CSV
-                  imports, classes, subjects, and excuse note approvals.
-                </p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {[
+                    { form: 'Form 1', learners: 92, rate: '96.7%' },
+                    { form: 'Form 2', learners: 88, rate: '94.3%' },
+                    { form: 'Form 3', learners: 84, rate: '95.2%' },
+                    { form: 'Form 4', learners: 78, rate: '92.3%' },
+                  ].map((f) => (
+                    <div
+                      key={f.form}
+                      className="flex items-center justify-between rounded-md border border-[#E2E8F0] bg-[#FBFBFB] px-3.5 py-2.5 text-xs"
+                    >
+                      <span className="font-bold text-[#0F172A]">{f.form}</span>
+                      <span className="font-mono text-[#14532D]">
+                        {f.rate} · {f.learners} learners
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </section>
             )}
           </div>

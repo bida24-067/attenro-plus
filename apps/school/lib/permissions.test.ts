@@ -92,4 +92,24 @@ describe('Role permission refusals', () => {
     );
     expect(sessionRes.status).toBe(401);
   });
+
+  it('refuses admin from creating or closing attendance sessions (teacher only)', async () => {
+    const { POST: createSession } = await import('@/app/api/sessions/route');
+    const { POST: closeSession } = await import('@/app/api/sessions/[id]/close/route');
+
+    mockGetSession.mockResolvedValue({ userId: 'adm1', role: 'admin', roles: ['admin'] });
+    const createRes = await createSession(
+      new NextRequest('https://gis.attenro.com/api/sessions', {
+        method: 'POST',
+        body: JSON.stringify({ class_id: 'c1' }),
+      })
+    );
+    expect(createRes.status).toBe(403);
+
+    const closeRes = await closeSession(
+      new NextRequest('https://gis.attenro.com/api/sessions/s1/close', { method: 'POST' }),
+      { params: Promise.resolve({ id: 's1' }) }
+    );
+    expect(closeRes.status).toBe(403);
+  });
 });

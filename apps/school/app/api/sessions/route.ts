@@ -75,8 +75,11 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const session = await getSession();
-    if (!session || (session.role !== 'teacher' && session.role !== 'admin')) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 403 });
+    if (!session || session.role !== 'teacher') {
+      return NextResponse.json(
+        { error: 'Forbidden: only teachers can create attendance sessions.' },
+        { status: 403 }
+      );
     }
 
     const body = (await request.json()) as {

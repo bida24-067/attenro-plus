@@ -45,11 +45,11 @@ export function MarketingHeader() {
 
         <div className="flex items-center gap-2">
           <Button variant="ghost" size="sm" asChild className="text-slate-700">
-            <Link href="/login">Sign in</Link>
+            <Link href="/demo">Live Demo</Link>
           </Button>
           <Button size="sm" asChild>
             <Link href="/dashboard">
-              Open Portal
+              Open Dashboard
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </Button>
