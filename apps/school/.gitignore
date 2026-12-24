@@ -1,0 +1,11 @@
+node_modules
+.next
+.wrangler
+.env
+.env.local
+.env*.local
+tsconfig.tsbuildinfo
+.DS_Store
+drizzle
+blancauth
+blancauth-test

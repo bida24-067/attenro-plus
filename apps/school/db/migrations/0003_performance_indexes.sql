@@ -1,0 +1,10 @@
+CREATE INDEX IF NOT EXISTS idx_classes_teacher ON classes(teacher_id);
+CREATE INDEX IF NOT EXISTS idx_enrollments_student ON class_enrollments(student_id);
+CREATE INDEX IF NOT EXISTS idx_timetable_class_day ON timetable_slots(class_id, day_of_week);
+CREATE INDEX IF NOT EXISTS idx_sessions_class_status ON attendance_sessions(class_id, status, created_at);
+CREATE INDEX IF NOT EXISTS idx_sessions_code ON attendance_sessions(six_digit_code, status);
+CREATE INDEX IF NOT EXISTS idx_records_student ON attendance_records(student_id, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_grades_class ON grade_entries(class_id, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_grades_student_pub ON grade_entries(student_id, published, recorded_at);
+CREATE INDEX IF NOT EXISTS idx_resources_class ON resources(class_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_notices_pinned_date ON notices(is_pinned, created_at);

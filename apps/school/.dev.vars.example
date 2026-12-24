@@ -1,0 +1,7 @@
+BETTER_AUTH_SECRET=replace-with-openssl-rand-base64-32
+BETTER_AUTH_URL=http://localhost:3000
+AWS_ACCESS_KEY_ID=your-aws-access-key-id
+AWS_SECRET_ACCESS_KEY=your-aws-secret-access-key
+AWS_REGION=us-east-1
+SES_FROM_EMAIL="Attenro <noreply@mail.attenro.com>"
+SES_WEBHOOK_SECRET=replace-with-shared-webhook-secret

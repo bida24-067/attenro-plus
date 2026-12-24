@@ -1,0 +1,32 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "attenro",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-03-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"AWS_REGION": "us-east-1",
+		"SES_FROM_EMAIL": "Attenro <noreply@mail.attenro.com>",
+		"ROOT_DOMAIN": "attenro.com"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB_DEFAULT",
+			"database_name": "attenro-default",
+			"database_id": "a3f863b5-2465-436f-80ba-d11f01cc83a4",
+			"migrations_dir": "drizzle"
+		},
+		{
+			"binding": "DB_GIS",
+			"database_name": "attenro-gis",
+			"database_id": "937b92a4-7a56-46c4-83b8-926a2266a225",
+			"migrations_dir": "drizzle"
+		}
+	]
+}

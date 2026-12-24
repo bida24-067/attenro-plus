@@ -1,0 +1,8 @@
+# Local development secrets for Attenro+ (never commit .dev.vars)
+BETTER_AUTH_SECRET=replace-with-32-byte-random-secret
+AWS_REGION=us-east-1
+AWS_ACCESS_KEY_ID=your-ses-access-key-id
+AWS_SECRET_ACCESS_KEY=your-ses-secret-access-key
+SES_FROM_EMAIL=Attenro+ <noreply@mail.attenro.com>
+ROOT_DOMAIN=attenro.com
+DEFAULT_TIMEZONE=Africa/Gaborone

@@ -1,0 +1,52 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "attenro-school",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2025-03-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"vars": {
+		"AWS_REGION": "us-east-1",
+		"SES_FROM_EMAIL": "Attenro <noreply@mail.attenro.com>",
+		"ROOT_DOMAIN": "attenro.com"
+	},
+	"d1_databases": [
+		{
+			"binding": "DB_CONTROL",
+			"database_name": "attenro-control",
+			"database_id": "539f79e7-2b98-4c64-a3fe-a46bf71b2f42",
+			"migrations_dir": "drizzle-control"
+		},
+		{
+			"binding": "DB_GIS",
+			"database_name": "attenro-gis-demo",
+			"database_id": "6f944390-9b0c-45e9-87a9-5ef4dc559f9a",
+			"migrations_dir": "db/migrations"
+		},
+		{
+			"binding": "DB_OAKRIDGE",
+			"database_name": "attenro-oakridge",
+			"database_id": "5cfb6167-0e26-4e7e-8bf9-b10ec8ba6266",
+			"migrations_dir": "db/migrations"
+		}
+	],
+	"r2_buckets": [
+		{
+			"binding": "R2_CONTROL",
+			"bucket_name": "attenro-control-assets"
+		},
+		{
+			"binding": "R2_GIS",
+			"bucket_name": "attenro-gis-files"
+		},
+		{
+			"binding": "R2_OAKRIDGE",
+			"bucket_name": "attenro-oakridge-files"
+		}
+	]
+}
